@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:3333
+@token = {{Authenticate.response.body.accessToken}}
+
+GET {{baseUrl}}
+
+###
+
+# @name Create account
+POST {{baseUrl}}/accounts
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "email": "w@example.com",
+    "password": "password"
+}
+
+
+###
+
+# @name Authenticate
+
+POST {{baseUrl}}/sessions
+Content-Type: application/json
+
+{
+    "email": "w@example.com",
+    "password": "password"
+}
+
+###
+
+# @name Create question
+
+POST {{baseUrl}}/questions
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "New question",
+    "content": "Question content"
+}
+
+
+###
+
+# @name Get Recent Questions
+
+GET {{baseUrl}}/questions?page=1
